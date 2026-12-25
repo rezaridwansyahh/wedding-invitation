@@ -215,6 +215,47 @@ section{position:relative}
   <h2 class="hand write">Informasi untuk tamu</h2>
   <p class="up"><strong>Parkir di lantai P2A Bekasi Cyber Park</strong>Kami sarankan bagi Anda yang membawa kendaraan pribadi berupa mobil.</p>
 </div></section>
+<style>
+#ucapan{background:var(--ivory);color:var(--plum);padding:clamp(110px,19vh,190px) 16px clamp(110px,19vh,190px)}
+#ucapan[hidden]{display:none}
+.uw{max-width:1080px;margin:auto}
+.uw h2{font-size:clamp(46px,7vw,84px);text-align:center;line-height:1.05}
+.uw>p{text-align:center;margin:12px auto 0;max-width:32em}
+#uform{max-width:620px;margin:clamp(28px,5vh,48px) auto 0;background:#fbeef6;border-radius:8px;padding:clamp(20px,4vw,34px);display:grid;gap:16px}
+#uform label{display:grid;gap:6px;font-weight:500}
+#uform input,#uform textarea{width:100%;font:300 19px/1.45 Alegreya,sans-serif;color:var(--deep);background:var(--ivory);border:1.5px solid #cf9fc2;border-radius:6px;padding:11px 14px}
+#uform textarea{min-height:120px;resize:vertical;display:block}
+#uform input:focus,#uform textarea:focus{outline:3px solid var(--gold);outline-offset:1px;border-color:var(--plum)}
+.jbk{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ub{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.ub .btn{background:var(--plum);color:var(--ivory);border-color:var(--plum)}.ub .btn[disabled]{opacity:.6;cursor:default;transform:none}
+#usisa{font-size:16px}#ustat{min-height:1.5em;margin:0;font-weight:500}
+#ulist{list-style:none;margin:clamp(36px,6vh,64px) 0 0;padding:0;columns:3 280px;column-gap:20px}
+#ulist li{break-inside:avoid;margin:0 0 20px;background:var(--plum);color:var(--ivory);border-radius:8px;padding:20px 22px 18px}
+#ulist li:nth-child(3n+2){background:#fbeef6;color:var(--plum)}#ulist li:nth-child(4n+3){background:var(--deep)}
+#ulist b{display:block;font:400 30px/1.15 Dawning,cursive;overflow-wrap:anywhere;margin-bottom:8px}
+#ulist p{white-space:pre-line;overflow-wrap:anywhere}#ulist time{display:block;font-size:15px;margin-top:10px;opacity:.85}
+.anim #ulist li{animation:kartu .8s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:var(--d,0s)}
+.anim #ulist li.baru{animation:baru 1.1s cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes kartu{from{opacity:0;transform:translateY(30px) rotate(-1.5deg)}}
+@keyframes baru{from{opacity:0;transform:translateY(-70px) rotate(5deg) scale(.86)}}
+#ulagi{display:block;margin:10px auto 0;color:var(--plum)}#ulagi[hidden]{display:none}
+</style>
+<section id="ucapan" hidden><svg class="wave dn" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 0V40C190 110 400 96 620 52S1010 4 1200 66V0Z" fill="#902f6a"/></svg>
+  <div class="uw">
+    <h2 class="hand write">Ucapan &amp; doa</h2>
+    <p class="up">Tinggalkan ucapan untuk Nisa dan Reza. Ucapan Anda akan tampil di halaman ini.</p>
+    <form id="uform" class="up" novalidate>
+      <label for="unama">Nama<input id="unama" name="nama" maxlength="60" autocomplete="name" required></label>
+      <label for="upesan">Ucapan<textarea id="upesan" name="pesan" maxlength="500" required></textarea></label>
+      <div class="jbk" aria-hidden="true"><label for="usitus">Situs<input id="usitus" name="situs" tabindex="-1" autocomplete="off"></label></div>
+      <div class="ub"><button class="btn" id="ukirim">Kirim ucapan</button><span id="usisa">0/500</span></div>
+      <p id="ustat" role="status"></p>
+    </form>
+    <ul id="ulist" aria-label="Ucapan dari tamu"></ul>
+    <button class="btn" id="ulagi" type="button" hidden>Tampilkan lebih banyak</button>
+  </div>
+</section>
 <section id="akhir"><svg class="wave dn" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 0V40C190 110 400 96 620 52S1010 4 1200 66V0Z" fill="#902f6a"/></svg><div class="pin">
   <img id="last" src="closing.webp" alt="Nisa dan Reza tertawa bersama di pintu masuk stasiun MRT Haji Nawi, bernuansa ungu">
   <div class="tx"><p class="up">Atas kehadiran Bapak/Ibu/Saudara/i kami ucapkan terima kasih.</p><h2 class="hand write" style="--d:.4s">Nisa &amp; Reza</h2></div>
@@ -319,6 +360,41 @@ else{
   root.classList.add('anim');
   requestAnimationFrame(loop);
 }
+// ---------- Ucapan tamu: disimpan di Google Sheet lewat Apps Script ----------
+// Tempel alamat aplikasi web (berakhiran /exec) di antara tanda kutip:
+const UCAPAN_API='';
+{
+const host=location.hostname,pratinjau=/claude/.test(host)||(!UCAPAN_API&&!/github\.io$/.test(host)),sec=$('#ucapan');
+if(UCAPAN_API||pratinjau){
+  sec.hidden=false;$('#akhir .wave path').setAttribute('fill','#fffef2');
+  const nama=$('#unama'),pesan=$('#upesan'),stat=$('#ustat'),kirim=$('#ukirim'),list=$('#ulist'),lagi=$('#ulagi');
+  let data=[],tampil=12,sibuk=false;
+  const tgl=w=>{const d=new Date(w);return isNaN(d)?'':d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})};
+  const kartu=(u,i,baru)=>{const li=document.createElement('li'),b=document.createElement('b'),p=document.createElement('p'),t=document.createElement('time');
+    b.textContent=u.nama;p.textContent=u.pesan;t.textContent=tgl(u.waktu);li.append(b,p,t);li.style.setProperty('--d',i%12*.06+'s');if(baru)li.className='baru';return li};
+  const gambar=baru=>{list.replaceChildren(...data.slice(0,tampil).map((u,i)=>kartu(u,i,baru&&!i)));lagi.hidden=data.length<=tampil;redo()};
+  lagi.onclick=()=>{const m=tampil;tampil+=12;list.append(...data.slice(m,tampil).map((u,i)=>kartu(u,i)));lagi.hidden=data.length<=tampil;redo()};
+  const h=$('#guest').textContent;if(h!=='Bapak/Ibu/Saudara/i')nama.value=h;
+  pesan.oninput=()=>{$('#usisa').textContent=pesan.value.length+'/500'};
+  const muat=async()=>{try{const r=await fetch(UCAPAN_API,{redirect:'follow'}),j=await r.json();if(!j.ok)throw 0;
+      const punya=new Set(data.map(u=>u.nama+'|'+u.pesan));data=data.concat(j.data.filter(u=>!punya.has(u.nama+'|'+u.pesan)));gambar()}
+    catch{if(!data.length)stat.textContent='Ucapan tamu lain belum bisa dimuat. Anda tetap bisa mengirim ucapan.'}};
+  if(pratinjau)stat.textContent='Pratinjau: ucapan yang dikirim di sini tidak disimpan.';
+  else{ // dimuat saat tamu mendekati bagian ini, supaya pembukaan undangan tetap ringan
+    const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();muat()}},{rootMargin:'1500px'});io.observe(sec)}
+  $('#uform').onsubmit=async e=>{e.preventDefault();if(sibuk)return;
+    const n=nama.value.trim(),p=pesan.value.trim(),kosong=!n?nama:!p?pesan:null;
+    if(kosong){stat.textContent=kosong===nama?'Tulis nama Anda dulu.':'Tulis ucapan Anda dulu.';kosong.focus();return}
+    sibuk=kirim.disabled=true;kirim.textContent='Mengirim...';stat.textContent='';
+    try{let u={nama:n,pesan:p,waktu:new Date().toISOString()};
+      if(!pratinjau){const r=await fetch(UCAPAN_API,{method:'POST',body:JSON.stringify({nama:n,pesan:p,situs:$('#usitus').value})}),j=await r.json();
+        if(!j.ok){const x=new Error(j.pesan||'');x.tamu=1;throw x}if(j.data)u=j.data}
+      data=data.filter(d=>d.nama!==u.nama||d.pesan!==u.pesan);data.unshift(u);pesan.value='';pesan.oninput();gambar(true);
+      stat.textContent=pratinjau?'Tampil di pratinjau ini saja, tidak disimpan.':'Terima kasih, ucapan Anda sudah tersimpan.'}
+    catch(x){stat.textContent=x.tamu&&x.message?x.message:'Ucapan belum terkirim. Periksa koneksi Anda, lalu coba lagi.'}
+    sibuk=kirim.disabled=false;kirim.textContent='Kirim ucapan'};
+  redo();
+}}
 // Amplop
 const cover=$('#cover'),hero=$('#hero .write');
 root.classList.add('cover');$('main').inert=true;frame(scrollY);
