@@ -362,7 +362,7 @@ else{
 }
 // ---------- Ucapan tamu: disimpan di Google Sheet lewat Apps Script ----------
 // Tempel alamat aplikasi web (berakhiran /exec) di antara tanda kutip:
-const UCAPAN_API='';
+const UCAPAN_API='https://script.google.com/macros/s/AKfycbzx-hz1WBbonEUR5EfH7wY1fDqa8VqnjX916sTrtD9hUCzksbD-mF8lrwu9Bw6YYV9k/exec';
 {
 const host=location.hostname,pratinjau=/claude/.test(host)||(!UCAPAN_API&&!/github\.io$/.test(host)),sec=$('#ucapan');
 if(UCAPAN_API||pratinjau){
