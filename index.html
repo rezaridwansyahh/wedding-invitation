@@ -210,7 +210,7 @@ section{position:relative}
 </main>
 <style>
 /* Pemutar YouTube: tampil di layar pertama, lalu ikut tergulir */
-#lagu{position:absolute;z-index:31;left:16px;top:calc(var(--vh) - 228px);width:212px;height:212px;padding:6px;border-radius:8px;background:var(--ivory);visibility:hidden;opacity:0;transform:translateY(40px) rotate(-3deg);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+#lagu{position:absolute;z-index:31;left:16px;top:calc(var(--vh) - 228px);width:212px;height:212px;padding:6px;border-radius:8px;background:var(--ivory);visibility:hidden;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
 #lagu.on{visibility:visible;opacity:1;transform:none}#lagu iframe,#yt{display:block;width:100%;height:100%;border:0;border-radius:4px}
 #suara{position:fixed;z-index:25;right:16px;bottom:16px;width:52px;height:52px;padding:0;border-radius:50%;border:2px solid var(--ivory);background:var(--plum);color:var(--ivory);cursor:pointer;display:none;place-items:center}
 #suara.on{display:grid}#suara svg{width:24px;height:24px;fill:currentColor}#suara .ps,#suara.main .pl{display:none}#suara.main .ps{display:block}
@@ -314,14 +314,15 @@ else{
 // Lagu: .Feast - Tarot (Official Lyric Video), diputar lewat pemutar resmi YouTube
 const LAGU='w8pjAV8u2OE',kartu=$('#lagu'),tbl=$('#suara');let yt,siap=false,mau=false,jeda=false;
 const main=on=>{tbl.classList.toggle('main',on);tbl.setAttribute('aria-label',on?'Jeda lagu':'Putar lagu')};
-const mati=()=>{siap=false;kartu.hidden=tbl.hidden=true};
+// Bila pemutar gagal: kartu disembunyikan, tombol membuka lagunya di YouTube
+let gagal=false;const mati=()=>{siap=false;gagal=true;kartu.hidden=true;main(false);tbl.setAttribute('aria-label','Buka lagu di YouTube')};
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:LAGU,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,controls:1,origin:location.origin},events:{
   onReady:()=>{siap=true;yt.setVolume(60);if(mau)yt.playVideo()},
   onStateChange:e=>{main(e.data===1||e.data===3);if(e.data===0){yt.seekTo(0);yt.playVideo()}},
   onError:mati}})};
 {const j=document.createElement('script');j.src='https://www.youtube.com/iframe_api';j.onerror=mati;document.head.append(j)}
 const putar=()=>{mau=true;kartu.classList.add('on');tbl.classList.add('on');if(siap)yt.playVideo()};
-tbl.onclick=()=>{if(!siap)return;tbl.classList.contains('main')?yt.pauseVideo():yt.playVideo()};
+tbl.onclick=()=>{if(gagal)return void open('https://www.youtube.com/watch?v='+LAGU,'_blank','noopener');if(!siap)return;tbl.classList.contains('main')?yt.pauseVideo():yt.playVideo()};
 document.addEventListener('visibilitychange',()=>{if(!siap)return;if(document.hidden){jeda=yt.getPlayerState()===1;if(jeda)yt.pauseVideo()}else if(jeda)yt.playVideo()});
 // Amplop
 const cover=$('#cover'),hero=$('#hero .write');
