@@ -209,16 +209,16 @@ section{position:relative}
 </div></section>
 </main>
 <style>
-/* Pemutar YouTube: tampil di layar pertama, lalu ikut tergulir */
-#lagu{position:absolute;z-index:31;left:16px;top:calc(var(--vh) - 228px);width:212px;height:212px;padding:6px;border-radius:8px;background:var(--ivory);visibility:hidden;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
-#lagu.on{visibility:visible;opacity:1;transform:none}#lagu iframe,#yt{display:block;width:100%;height:100%;border:0;border-radius:4px}
+/* Pemutar SoundCloud: tampil di layar pertama, lalu ikut tergulir */
+#lagu{position:absolute;z-index:31;left:16px;top:calc(var(--vh) - 108px);width:212px;height:92px;padding:6px;border-radius:8px;background:var(--ivory);visibility:hidden;opacity:0;transform:translateY(6px) scale(.9);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+#lagu.on{visibility:visible;opacity:1;transform:none}#lagu iframe{display:block;width:100%;height:100%;border:0;border-radius:4px}
 #suara{position:fixed;z-index:25;right:16px;bottom:16px;width:52px;height:52px;padding:0;border-radius:50%;border:2px solid var(--ivory);background:var(--plum);color:var(--ivory);cursor:pointer;display:none;place-items:center}
 #suara.on{display:grid}#suara svg{width:24px;height:24px;fill:currentColor}#suara .ps,#suara.main .pl{display:none}#suara.main .ps{display:block}
 #lagu[hidden],#suara[hidden]{display:none}
-@media(min-width:701px){#lagu{width:332px}}
+@media(min-width:701px){#lagu{width:300px}}
 @media(max-width:700px){.hint{left:268px}}
 </style>
-<div id="lagu"><div id="yt"></div></div>
+<div id="lagu"><iframe title="Tarot, .Feast di SoundCloud" allow="autoplay; encrypted-media" scrolling="no" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/tracks/1884656748&amp;color=%23902f6a&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=false"></iframe></div>
 <button id="suara" aria-label="Putar lagu"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M9 4v10.2A3.6 3.6 0 1 0 11 17.500V8.500l8-1.900v5.600A3.600 3.600 0 1 0 21 15.500V2Z"/><path class="ps" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
 <canvas id="petals" aria-hidden="true"></canvas>
 
@@ -311,19 +311,19 @@ else{
   root.classList.add('anim');
   requestAnimationFrame(loop);
 }
-// Lagu: .Feast - Tarot (Official Lyric Video), diputar lewat pemutar resmi YouTube
-const LAGU='w8pjAV8u2OE',kartu=$('#lagu'),tbl=$('#suara');let yt,siap=false,mau=false,jeda=false;
+// Lagu: .Feast - Tarot, diputar lewat pemutar resmi SoundCloud (akun .Feast / Sun Eater)
+const kartu=$('#lagu'),tbl=$('#suara');let sc,siap=false,mau=false,jeda=false,gagal=false;
 const main=on=>{tbl.classList.toggle('main',on);tbl.setAttribute('aria-label',on?'Jeda lagu':'Putar lagu')};
-// Bila pemutar gagal: kartu disembunyikan, tombol membuka lagunya di YouTube
-let gagal=false;const mati=()=>{siap=false;gagal=true;kartu.hidden=true;main(false);tbl.setAttribute('aria-label','Buka lagu di YouTube')};
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:LAGU,width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,controls:1,origin:location.origin},events:{
-  onReady:()=>{siap=true;yt.setVolume(60);if(mau)yt.playVideo()},
-  onStateChange:e=>{main(e.data===1||e.data===3);if(e.data===0){yt.seekTo(0);yt.playVideo()}},
-  onError:mati}})};
-{const j=document.createElement('script');j.src='https://www.youtube.com/iframe_api';j.onerror=mati;document.head.append(j)}
-const putar=()=>{mau=true;kartu.classList.add('on');tbl.classList.add('on');if(siap)yt.playVideo()};
-tbl.onclick=()=>{if(gagal)return void open('https://www.youtube.com/watch?v='+LAGU,'_blank','noopener');if(!siap)return;tbl.classList.contains('main')?yt.pauseVideo():yt.playVideo()};
-document.addEventListener('visibilitychange',()=>{if(!siap)return;if(document.hidden){jeda=yt.getPlayerState()===1;if(jeda)yt.pauseVideo()}else if(jeda)yt.playVideo()});
+// Bila pemutar gagal: kartu disembunyikan, tombol membuka lagunya di SoundCloud
+const mati=()=>{siap=false;gagal=true;kartu.hidden=true;main(false);tbl.setAttribute('aria-label','Buka lagu di SoundCloud')};
+{const j=document.createElement('script');j.src='https://w.soundcloud.com/player/api.js';j.onerror=mati;
+j.onload=()=>{const E=SC.Widget.Events;sc=SC.Widget($('#lagu iframe'));
+  sc.bind(E.READY,()=>{siap=true;sc.setVolume(60);if(mau)sc.play()});
+  sc.bind(E.PLAY,()=>main(true));sc.bind(E.PAUSE,()=>main(false));
+  sc.bind(E.FINISH,()=>{sc.seekTo(0);sc.play()});sc.bind(E.ERROR,mati)};document.head.append(j)}
+const putar=()=>{mau=true;kartu.classList.add('on');tbl.classList.add('on');if(siap)sc.play()};
+tbl.onclick=()=>{if(gagal)return void open('https://soundcloud.com/feast-sc/tarot','_blank','noopener');if(!siap)return;tbl.classList.contains('main')?sc.pause():sc.play()};
+document.addEventListener('visibilitychange',()=>{if(!siap)return;if(document.hidden){jeda=tbl.classList.contains('main');if(jeda)sc.pause()}else if(jeda)sc.play()});
 // Amplop
 const cover=$('#cover'),hero=$('#hero .write');
 root.classList.add('cover');$('main').inert=true;frame(scrollY);
