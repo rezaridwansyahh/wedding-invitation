@@ -53,7 +53,7 @@ section{position:relative}
 .env .nr span{display:inline-block}.env .nr span+span{transform:translate(-.16em,.62em)}
 .open .env{animation:none}.open .flap{transform:rotateX(180deg);z-index:0}.open .flap .nr{opacity:0}.open .card{transform:translateY(-58%)}
 #cover{transition:opacity .9s 1.7s,transform 1.1s 1.5s cubic-bezier(.6,0,.8,.4)}#cover.open{opacity:0;transform:scale(1.7)}
-#cover .to{font-size:20px;line-height:1.35}#cover .to b{display:block;font:400 clamp(28px,5vh,40px)/1.2 Dawning,cursive;overflow-wrap:anywhere;max-width:88vw}
+#cover .btn{position:relative;z-index:2}#cover .to{position:relative;z-index:2;font-size:20px;line-height:1.35}#cover .to b{display:block;font:400 clamp(28px,5vh,40px)/1.2 Dawning,cursive;overflow-wrap:anywhere;max-width:88vw}
 #cover.open .to,#cover.open .btn{opacity:0;transition:opacity .3s}
 </style>
 <div id="cover" role="dialog" aria-label="Amplop undangan">
@@ -272,7 +272,7 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t
 
 // Nama tamu dari tautan: ...#budi-santoso
 const guest=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
-  h=h.replace(/[-_+]+/g,' ').trim().slice(0,60);$('#guest').textContent=h?h.replace(/(^|\s)\S/g,c=>c.toUpperCase()):'Bapak/Ibu/Saudara/i'};
+  h=h.replace(/[-_+]+/g,' ').trim().slice(0,60);const g=$('#guest');g.textContent=!h?'Bapak/Ibu/Saudara/i':/[A-Z]/.test(h)?h:h.replace(/(^|\s)\S/g,c=>c.toUpperCase());g.style.fontSize=h.length>26?'clamp(23px,3.7vh,31px)':''};
 guest();addEventListener('hashchange',guest);
 
 // Kalender Januari 2027 (1 Januari jatuh hari Jumat)
