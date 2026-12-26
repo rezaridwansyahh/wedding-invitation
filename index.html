@@ -325,7 +325,7 @@ const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t
 
 // Nama tamu dari tautan: ...#budi-santoso
 // Jam tiap sesi, samakan dengan sheet "konfigurasi". Tautan tamu berakhiran _1 atau _2 sesuai sesinya
-const JAM={1:'13.00 - 15.00 WIB',2:'13.00 - 15.00 WIB'};
+const JAM={1:'11.00 - 12.30 WIB',2:'13.00 - 15.00 WIB'};
 let mulai=Date.UTC(2027,0,24,6);
 const jam=n=>{const t=JAM[n]||'13.00 - 15.00 WIB',m=[...t.matchAll(/(\d{1,2})[.:](\d{2})/g)].map(x=>x[1].padStart(2,'0')+x[2]);$('#jam').textContent='Pukul '+t;
   if(m.length>1){const a=$('#kal');a.href=a.href.replace(/dates=[^&]+/,`dates=20270124T${m[0]}00/20270124T${m[1]}00`)}
