@@ -191,13 +191,13 @@ section{position:relative}
 <section id="acara"><svg class="wave" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 100V62C220 0 380 4 610 48S1010 96 1200 26V100Z" fill="#4a1541"/></svg><div class="in2">
   <h2 class="hand write">Resepsi</h2>
   <div class="when">
-    <div><p class="d up">Minggu,<br>24 Januari 2027</p><p class="t up" style="--d:.15s">Pukul 13.00 - 15.00 WIB</p></div>
+    <div><p class="d up">Minggu,<br>24 Januari 2027</p><p class="t up" id="jam" style="--d:.15s">Pukul 13.00 - 15.00 WIB</p></div>
     <div class="cal up" data-y="-.08"><h3 class="hand">Januari 2027</h3><ol id="cal"></ol></div>
   </div>
   <div class="where"><h3 class="hand write">Aston Imperial Bekasi Hotel</h3><h3 class="hand write" style="--d:.5s">Grand Legacy Hall</h3>
     <p class="up">Jl. KH. Noer Ali No.177, RT.001/RW.005, Kayuringin Jaya, Kec. Bekasi Selatan, Kota Bekasi, Jawa Barat 17144</p>
     <div class="row up"><a class="btn full" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Aston%20Imperial%20Bekasi%20Hotel%2C%20Jl.%20KH.%20Noer%20Ali%20No.177%2C%20Bekasi">Buka Google Maps</a>
-    <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Nisa%20%26%20Reza&amp;dates=20270124T060000Z/20270124T080000Z&amp;ctz=Asia/Jakarta&amp;location=Grand%20Legacy%20Hall%2C%20Aston%20Imperial%20Bekasi%20Hotel%2C%20Jl.%20KH.%20Noer%20Ali%20No.177%2C%20Bekasi&amp;details=Bagi%20yang%20membawa%20kendaraan%20pribadi%20berupa%20mobil%2C%20disarankan%20parkir%20di%20lantai%20P2A%20Bekasi%20Cyber%20Park.">Simpan ke Google Calendar</a></div></div>
+    <a class="btn" id="kal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Nisa%20%26%20Reza&amp;dates=20270124T060000Z/20270124T080000Z&amp;ctz=Asia/Jakarta&amp;location=Grand%20Legacy%20Hall%2C%20Aston%20Imperial%20Bekasi%20Hotel%2C%20Jl.%20KH.%20Noer%20Ali%20No.177%2C%20Bekasi&amp;details=Bagi%20yang%20membawa%20kendaraan%20pribadi%20berupa%20mobil%2C%20disarankan%20parkir%20di%20lantai%20P2A%20Bekasi%20Cyber%20Park.">Simpan ke Google Calendar</a></div></div>
   <div class="cd up" id="cd" role="timer" aria-label="Hitung mundur menuju resepsi"><div><b>0</b><span>hari</span></div><div><b>0</b><span>jam</span></div><div><b>0</b><span>menit</span></div><div><b>0</b><span>detik</span></div></div>
   </div>
   <div class="garden" id="garden"></div>
@@ -324,7 +324,14 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),seg=(p,a,b)=>clamp((p-a)/(b-a));
 
 // Nama tamu dari tautan: ...#budi-santoso
+// Jam tiap sesi, samakan dengan sheet "konfigurasi". Tautan tamu berakhiran _1 atau _2 sesuai sesinya
+const JAM={1:'13.00 - 15.00 WIB',2:'13.00 - 15.00 WIB'};
+let mulai=Date.UTC(2027,0,24,6);
+const jam=n=>{const t=JAM[n]||'13.00 - 15.00 WIB',m=[...t.matchAll(/(\d{1,2})[.:](\d{2})/g)].map(x=>x[1].padStart(2,'0')+x[2]);$('#jam').textContent='Pukul '+t;
+  if(m.length>1){const a=$('#kal');a.href=a.href.replace(/dates=[^&]+/,`dates=20270124T${m[0]}00/20270124T${m[1]}00`)}
+  if(m[0])mulai=+new Date(`2027-01-24T${m[0].slice(0,2)}:${m[0].slice(2)}:00+07:00`)};
 const guest=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
+  const se=h.match(/_([12])$/);if(se)h=h.slice(0,-2);jam(se?se[1]:0);
   h=h.replace(/[-_+]+/g,' ').trim().slice(0,60);const g=$('#guest');g.textContent=!h?'Bapak/Ibu/Saudara/i':/[A-Z]/.test(h)?h:h.replace(/(^|\s)\S/g,c=>c.toUpperCase());g.style.fontSize=h.length>26?'clamp(23px,3.7vh,31px)':''};
 guest();addEventListener('hashchange',guest);
 
@@ -335,8 +342,8 @@ $('#cal').innerHTML=['M','S','S','R','K','J','S'].map(d=>`<li><i>${d}</i></li>`)
 $('#garden').innerHTML=[[.34,7,.42,.5],[.2,5,.66,.75],[.07,4,.95,1]].map(([y,n,h,o])=>`<div data-y="${y}" style="opacity:${o};bottom:${(1-h)*-6}%">`+Array.from({length:n},(_,i)=>`<img src="lily.webp" alt="" style="height:${h*(84+(i*37)%23)}%;margin:0 -6%;animation-delay:-${i*1.3}s">`).join('')+'</div>').join('')+'<svg class="hill" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 100V58C200 14 420 18 640 50S1040 82 1200 30V100Z" fill="#902f6a"/></svg>';
 
 // Hitung mundur
-const T=Date.UTC(2027,0,24,6),cd=$$('#cd b');
-const tick=()=>{const s=Math.max(0,Math.floor((T-Date.now())/1000));[s/86400,s/3600%24,s/60%60,s%60].forEach((v,i)=>{const t=String(Math.floor(v));if(cd[i].textContent!==t)cd[i].textContent=t})};
+const cd=$$('#cd b');
+const tick=()=>{const s=Math.max(0,Math.floor((mulai-Date.now())/1000));[s/86400,s/3600%24,s/60%60,s%60].forEach((v,i)=>{const t=String(Math.floor(v));if(cd[i].textContent!==t)cd[i].textContent=t})};
 tick();setInterval(tick,1000);
 
 // Tulisan di badan kereta
