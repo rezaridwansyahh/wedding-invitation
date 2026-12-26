@@ -432,8 +432,8 @@ else{
 // Tempel alamat aplikasi web (berakhiran /exec) di antara tanda kutip:
 const UCAPAN_API='https://script.google.com/macros/s/AKfycbzx-hz1WBbonEUR5EfH7wY1fDqa8VqnjX916sTrtD9hUCzksbD-mF8lrwu9Bw6YYV9k/exec';
 {
-const host=location.hostname,pratinjau=/claude/.test(host)||(!UCAPAN_API&&!/github\.io$/.test(host)),sec=$('#ucapan');
-if(UCAPAN_API||pratinjau){
+// Bagian ini tersembunyi, kecuali "Tampilkan ucapan" di sheet konfigurasi berisi Ya. Jam sesi juga diambil dari sana
+const sec=$('#ucapan'),buka=awal=>{
   sec.hidden=false;$('#galeri .wave path').setAttribute('fill','#fffef2');
   const nama=$('#unama'),pesan=$('#upesan'),stat=$('#ustat'),kirim=$('#ukirim'),list=$('#ulist'),lagi=$('#ulagi');
   let data=[],tampil=12,sibuk=false;
@@ -444,25 +444,22 @@ if(UCAPAN_API||pratinjau){
   lagi.onclick=()=>{const m=tampil;tampil+=12;list.append(...data.slice(m,tampil).map((u,i)=>kartu(u,i)));lagi.hidden=data.length<=tampil;redo()};
   const h=$('#guest').textContent;if(h!=='Bapak/Ibu/Saudara/i')nama.value=h;
   pesan.oninput=()=>{$('#usisa').textContent=pesan.value.length+'/500'};
-  const muat=async()=>{try{const r=await fetch(UCAPAN_API,{redirect:'follow'}),j=await r.json();if(!j.ok)throw 0;
-      const punya=new Set(data.map(u=>u.nama+'|'+u.pesan));data=data.concat(j.data.filter(u=>!punya.has(u.nama+'|'+u.pesan)));gambar()}
-    catch{if(!data.length)stat.textContent='Ucapan tamu lain belum bisa dimuat. Anda tetap bisa mengirim ucapan.'}};
-  if(pratinjau)stat.textContent='Pratinjau: ucapan yang dikirim di sini tidak disimpan.';
-  else{ // dimuat saat tamu mendekati bagian ini, supaya pembukaan undangan tetap ringan
-    const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();muat()}},{rootMargin:'1500px'});io.observe(sec)}
+  data=awal;gambar();
   $('#uform').onsubmit=async e=>{e.preventDefault();if(sibuk)return;
     const n=nama.value.trim(),p=pesan.value.trim(),kosong=!n?nama:!p?pesan:null;
     if(kosong){stat.textContent=kosong===nama?'Tulis nama Anda dulu.':'Tulis ucapan Anda dulu.';kosong.focus();return}
     sibuk=kirim.disabled=true;kirim.textContent='Mengirim...';stat.textContent='';
     try{let u={nama:n,pesan:p,waktu:new Date().toISOString()};
-      if(!pratinjau){const r=await fetch(UCAPAN_API,{method:'POST',body:JSON.stringify({nama:n,pesan:p,situs:$('#usitus').value})}),j=await r.json();
+      {const r=await fetch(UCAPAN_API,{method:'POST',body:JSON.stringify({nama:n,pesan:p,situs:$('#usitus').value})}),j=await r.json();
         if(!j.ok){const x=new Error(j.pesan||'');x.tamu=1;throw x}if(j.data)u=j.data}
       data=data.filter(d=>d.nama!==u.nama||d.pesan!==u.pesan);data.unshift(u);pesan.value='';pesan.oninput();gambar(true);
-      stat.textContent=pratinjau?'Tampil di pratinjau ini saja, tidak disimpan.':'Terima kasih, ucapan Anda sudah tersimpan.'}
+      stat.textContent='Terima kasih, ucapan Anda sudah tersimpan.'}
     catch(x){stat.textContent=x.tamu&&x.message?x.message:'Ucapan belum terkirim. Periksa koneksi Anda, lalu coba lagi.'}
     sibuk=kirim.disabled=false;kirim.textContent='Kirim ucapan'};
   redo();
-}}
+};
+if(UCAPAN_API)fetch(UCAPAN_API).then(r=>r.json()).then(j=>{if(!j.ok)return;for(const n of[1,2])if(typeof j.jam?.[n]==='string'&&j.jam[n])JAM[n]=j.jam[n];guest();if(j.tampil===true)buka(j.data||[])}).catch(()=>{});
+}
 // Galeri: ketuk untuk memperbesar, geser atau panah untuk berpindah
 {const lb=$('#lb'),st=$('#lb .st'),gi=$$('.gi');let i=0,x0=null,y0=0;
 const show=(n,a=0)=>{i=(n+gi.length)%gi.length;const s=gi[i].querySelector('img'),m=new Image();m.src=gi[i].dataset.b;m.alt=s.alt;m.draggable=false;m.style.setProperty('--a',a);st.replaceChildren(m);$('#lbc').textContent=`${i+1} / ${gi.length}`;new Image().src=gi[(i+1)%gi.length].dataset.b};
