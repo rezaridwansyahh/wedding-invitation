@@ -256,7 +256,60 @@ section{position:relative}
     <button class="btn" id="ulagi" type="button" hidden>Tampilkan lebih banyak</button>
   </div>
 </section>
-<section id="akhir"><svg class="wave dn" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 0V40C190 110 400 96 620 52S1010 4 1200 66V0Z" fill="#902f6a"/></svg><div class="pin">
+<style>
+#galeri{background:var(--deep);padding:clamp(120px,20vh,200px) max(12px,2.4vw) clamp(70px,12vh,130px);z-index:1}
+#galeri h2{font-size:clamp(52px,8vw,96px);text-align:center;line-height:1.05}
+#galeri .sb{text-align:center;color:var(--lilac);margin:10px auto clamp(30px,6vh,60px)}
+.gw{max-width:1320px;margin:auto;display:grid;gap:clamp(8px,1vw,14px)}
+.gr{display:flex;gap:inherit}
+.gi{flex:var(--r) 1 0;aspect-ratio:var(--r);padding:0;border:0;border-radius:6px;overflow:hidden;background:#6d2154;cursor:zoom-in;position:relative;display:block}
+.gi img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.gi::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 0 var(--ivory);transition:box-shadow .3s}
+.gi:hover::after,.gi:focus-visible::after{box-shadow:inset 0 0 0 5px var(--ivory)}
+.anim .gi.up{clip-path:inset(100% 0 0 0 round 6px);opacity:1;transform:translateY(60px);transition:clip-path 1.2s cubic-bezier(.2,.75,.2,1) var(--d),transform 1.2s cubic-bezier(.2,.75,.2,1) var(--d)}
+.anim .gi.up.on{clip-path:inset(0 0 0 0 round 6px);transform:none}
+@media(max-width:700px){.gw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:dense}.gr{display:contents}.gi.l{grid-column:span 2}}
+#lb{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#260922f5;color:var(--ivory);overflow:hidden;touch-action:pan-y pinch-zoom}
+#lb::backdrop{background:#260922}
+#lb .st{position:absolute;inset:66px 12px 84px;display:grid;place-items:center}
+#lb img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px;grid-area:1/1;min-height:0}
+.anim #lb img{animation:lbin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes lbin{from{opacity:0;transform:translateX(calc(var(--a,0)*60px)) scale(.96)}}
+#lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--ivory);background:#4a1541;color:inherit;display:grid;place-items:center;cursor:pointer;padding:0;z-index:2}
+#lb button:hover{background:var(--plum)}#lb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#lbx{right:12px;top:8px}#lbp{left:calc(50% - 108px);bottom:18px}#lbn{right:calc(50% - 108px);bottom:18px}
+#lbc{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-variant-numeric:tabular-nums lining-nums}
+.lb body{overflow:hidden}
+</style>
+<section id="galeri"><svg class="wave dn" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 0V40C190 110 400 96 620 52S1010 4 1200 66V0Z" fill="#902f6a"/></svg>
+  <h2 class="hand write">Galeri kami</h2>
+  <p class="sb up">Ketuk foto untuk memperbesar</p>
+  <div class="gw">
+    <div class="gr">
+      <button class="gi l up" type="button" style="--r:1.5;--d:0.00s" data-b="g9-b.webp"><img src="g9.webp" alt="Nisa menyerahkan mawar putih kepada Reza dari jendela mobil" loading="lazy" decoding="async"></button>
+      <button class="gi p up" type="button" style="--r:.6667;--d:0.14s" data-b="g5-b.webp"><img src="g5.webp" alt="Nisa dan Reza berpandangan, terlihat di kaca spion mobil" loading="lazy" decoding="async"></button>
+      <button class="gi p up" type="button" style="--r:.6667;--d:0.28s" data-b="g2-b.webp"><img src="g2.webp" alt="Nisa duduk di pintu mobil sambil memegang mawar, Reza duduk di sampingnya" loading="lazy" decoding="async"></button>
+    </div>
+    <div class="gr">
+      <button class="gi p up" type="button" style="--r:.6667;--d:0.00s" data-b="g14-b.webp"><img src="g14.webp" alt="Nisa dan Reza bergandengan di lorong stasiun MRT" loading="lazy" decoding="async"></button>
+      <button class="gi l up" type="button" style="--r:1.5;--d:0.14s" data-b="g21-b.webp"><img src="g21.webp" alt="Nisa dan Reza saling tersenyum di peron saat kereta melintas" loading="lazy" decoding="async"></button>
+      <button class="gi p up" type="button" style="--r:.6667;--d:0.28s" data-b="g29-b.webp"><img src="g29.webp" alt="Nisa dan Reza berpandangan di pintu kereta" loading="lazy" decoding="async"></button>
+    </div>
+    <div class="gr">
+      <button class="gi l up" type="button" style="--r:1.5;--d:0.00s" data-b="g30-b.webp"><img src="g30.webp" alt="Nisa dan Reza duduk berdampingan di dalam kereta" loading="lazy" decoding="async"></button>
+      <button class="gi p up" type="button" style="--r:.6667;--d:0.14s" data-b="g57-b.webp"><img src="g57.webp" alt="Nisa dan Reza berjalan bergandengan di bawah jalur MRT" loading="lazy" decoding="async"></button>
+      <button class="gi l up" type="button" style="--r:1.5;--d:0.28s" data-b="g39-b.webp"><img src="g39.webp" alt="Tangan Nisa dan Reza menggenggam pegangan kereta yang sama" loading="lazy" decoding="async"></button>
+    </div>
+    <div class="gr">
+      <button class="gi l up" type="button" style="--r:1.5;--d:0.00s" data-b="g47-b.webp"><img src="g47.webp" alt="Nisa dan Reza memandang kota dari peron" loading="lazy" decoding="async"></button>
+      <button class="gi l up" type="button" style="--r:1.5;--d:0.14s" data-b="g51-b.webp"><img src="g51.webp" alt="Nisa dan Reza menoleh di tangga stasiun" loading="lazy" decoding="async"></button>
+      <button class="gi p up" type="button" style="--r:.6667;--d:0.28s" data-b="g61-b.webp"><img src="g61.webp" alt="Senyum Nisa dan Reza dengan setangkai mawar putih" loading="lazy" decoding="async"></button>
+    </div>
+  </div>
+</section>
+<dialog id="lb" aria-label="Foto prewedding"><button id="lbx" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></svg></button><div class="st"></div>
+  <button id="lbp" type="button" aria-label="Foto sebelumnya"><svg viewBox="0 0 24 24"><path d="M15 4 7 12 15 20"/></svg></button><p id="lbc" aria-live="polite"></p><button id="lbn" type="button" aria-label="Foto berikutnya"><svg viewBox="0 0 24 24"><path d="M9 4 17 12 9 20"/></svg></button></dialog>
+<section id="akhir"><svg class="wave dn" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 0V40C190 110 400 96 620 52S1010 4 1200 66V0Z" fill="#4a1541"/></svg><div class="pin">
   <img id="last" src="closing.webp" alt="Nisa dan Reza tertawa bersama di pintu masuk stasiun MRT Haji Nawi, bernuansa ungu">
   <div class="tx"><p class="up">Atas kehadiran Bapak/Ibu/Saudara/i kami ucapkan terima kasih.</p><h2 class="hand write" style="--d:.4s">Nisa &amp; Reza</h2></div>
   <div class="again"><button class="btn" id="top">Kembali ke awal</button></div>
@@ -291,12 +344,13 @@ const train=$('#train');
 const krI=$('#kr img'),krS=$('#kr svg'),krN=$$('#kr [data-w]'),krR=$$('#kr path:not([data-w])');
 const rng=(q,k)=>$$(q).map(e=>{const[a,b]=e.dataset[k].split(',').map(Number);return{e,a,b}}),nmW=rng('[data-n]','n'),nmF=rng('[data-f]','f');
 
-let vw,vh,geo={},par=[],rev=[],sw,sh;
+let vw,vh,geo={},par=[],gal=[],rev=[],sw,sh;
 const top_=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
 function measure(){
   vw=root.clientWidth;vh=$('.pin').offsetHeight;
   for(const id of['hero','pair','peron','akhir']){const e=$('#'+id);geo[id]=[top_(e),e.offsetHeight]}
   par=$$('[data-y]').map(e=>({e,k:+e.dataset.y,c:top_(e)+e.offsetHeight/2}));
+  gal=$$('.gi').map(e=>({e:e.firstElementChild,h:e.offsetHeight,c:top_(e)+e.offsetHeight/2}));
   rev=$$('.up:not(.on),.write:not(.on)').filter(e=>!e.closest('#hero')).map(e=>[e,e.closest('#akhir')?geo.akhir[0]+vh*.3:top_(e)]);
   sh=Math.max(vh,vw/1.5);sw=sh*1.5;const st=$('#set').style;st.width=sw+'px';st.height=sh+'px';
   const h=sh*.403;train.style.width=sw*5+'px';
@@ -320,6 +374,7 @@ function frame(y){
     tf(H.bl,cx*30-p*16*u,p*8*u,1,-p*14);tf(H.br,cx*30+p*16*u,p*8*u,1,p*14);
     tf(H.fl,cx*60-p*34*u,cy*24-p*22*u,1+p*.8,-p*30);tf(H.fr,cx*60+p*34*u,cy*24-p*26*u,1+p*.8,p*30)}
   for(const o of par){const d=o.c-y-vh/2;if(Math.abs(d)<vh*1.6)o.e.style.transform=`translate3d(0,${d*o.k}px,0)`}
+  if(!calm)for(const o of gal){const d=(o.c-y-vh/2)/vh;if(Math.abs(d)<1)o.e.style.transform=`translate3d(0,${d*.09*o.h}px,0) scale(1.2)`}
   { // satu layar yang berhenti: Nisa + namanya, lalu Reza + namanya, lalu semuanya diam sejenak
    const a=geo.pair[0]-vh*.6,p=calm?1:clamp((y-a)/(geo.pair[0]+geo.pair[1]-vh-a));
    if(p!==krS._p){krS._p=p;
@@ -366,7 +421,7 @@ const UCAPAN_API='https://script.google.com/macros/s/AKfycbzx-hz1WBbonEUR5EfH7wY
 {
 const host=location.hostname,pratinjau=/claude/.test(host)||(!UCAPAN_API&&!/github\.io$/.test(host)),sec=$('#ucapan');
 if(UCAPAN_API||pratinjau){
-  sec.hidden=false;$('#akhir .wave path').setAttribute('fill','#fffef2');
+  sec.hidden=false;$('#galeri .wave path').setAttribute('fill','#fffef2');
   const nama=$('#unama'),pesan=$('#upesan'),stat=$('#ustat'),kirim=$('#ukirim'),list=$('#ulist'),lagi=$('#ulagi');
   let data=[],tampil=12,sibuk=false;
   const tgl=w=>{const d=new Date(w);return isNaN(d)?'':d.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})};
@@ -395,6 +450,16 @@ if(UCAPAN_API||pratinjau){
     sibuk=kirim.disabled=false;kirim.textContent='Kirim ucapan'};
   redo();
 }}
+// Galeri: ketuk untuk memperbesar, geser atau panah untuk berpindah
+{const lb=$('#lb'),st=$('#lb .st'),gi=$$('.gi');let i=0,x0=null,y0=0;
+const show=(n,a=0)=>{i=(n+gi.length)%gi.length;const s=gi[i].querySelector('img'),m=new Image();m.src=gi[i].dataset.b;m.alt=s.alt;m.draggable=false;m.style.setProperty('--a',a);st.replaceChildren(m);$('#lbc').textContent=`${i+1} / ${gi.length}`;new Image().src=gi[(i+1)%gi.length].dataset.b};
+gi.forEach((b,n)=>b.onclick=()=>{show(n);lb.showModal();root.classList.add('lb')});
+$('#lbx').onclick=()=>lb.close();$('#lbp').onclick=()=>show(i-1,-1);$('#lbn').onclick=()=>show(i+1,1);
+lb.onclose=()=>{root.classList.remove('lb');gi[i].focus({preventScroll:true})};
+st.onclick=e=>{if(e.target===st)lb.close()};
+lb.onkeydown=e=>{if(e.key==='ArrowLeft')show(i-1,-1);if(e.key==='ArrowRight')show(i+1,1)};
+lb.addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0],d=t.clientX-x0;if(Math.abs(d)>45&&Math.abs(d)>Math.abs(t.clientY-y0)*1.3&&(!window.visualViewport||visualViewport.scale<1.05))show(i+(d<0?1:-1),d<0?1:-1);x0=null},{passive:true})}
 // Amplop
 const cover=$('#cover'),hero=$('#hero .write');
 root.classList.add('cover');$('main').inert=true;frame(scrollY);
