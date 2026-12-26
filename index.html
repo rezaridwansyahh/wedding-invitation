@@ -430,8 +430,10 @@ else{
 }
 // ---------- Ucapan tamu: disimpan di Google Sheet lewat Apps Script ----------
 // Tempel alamat aplikasi web (berakhiran /exec) di antara tanda kutip:
+let siap=Promise.resolve();
 const UCAPAN_API='https://script.google.com/macros/s/AKfycbzx-hz1WBbonEUR5EfH7wY1fDqa8VqnjX916sTrtD9hUCzksbD-mF8lrwu9Bw6YYV9k/exec';
 {
+// Konfigurasi dibaca selama amplop masih tertutup. Undangan baru terbuka setelah selesai, paling lama 5 detik
 // Bagian ini tersembunyi, kecuali "Tampilkan ucapan" di sheet konfigurasi berisi Ya. Jam sesi juga diambil dari sana
 const sec=$('#ucapan'),buka=awal=>{
   sec.hidden=false;$('#galeri .wave path').setAttribute('fill','#fffef2');
@@ -458,7 +460,7 @@ const sec=$('#ucapan'),buka=awal=>{
     sibuk=kirim.disabled=false;kirim.textContent='Kirim ucapan'};
   redo();
 };
-if(UCAPAN_API)fetch(UCAPAN_API).then(r=>r.json()).then(j=>{if(!j.ok)return;for(const n of[1,2])if(typeof j.jam?.[n]==='string'&&j.jam[n])JAM[n]=j.jam[n];guest();if(j.tampil===true)buka(j.data||[])}).catch(()=>{});
+if(UCAPAN_API)siap=Promise.race([new Promise(r=>setTimeout(r,5000)),fetch(UCAPAN_API).then(r=>r.json()).then(j=>{if(!j.ok)return;for(const n of[1,2])if(typeof j.jam?.[n]==='string'&&j.jam[n])JAM[n]=j.jam[n];guest();if(j.tampil===true)buka(j.data||[])}).catch(()=>{})]);
 }
 // Galeri: ketuk untuk memperbesar, geser atau panah untuk berpindah
 {const lb=$('#lb'),st=$('#lb .st'),gi=$$('.gi');let i=0,x0=null,y0=0;
@@ -473,7 +475,7 @@ lb.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[
 // Amplop
 const cover=$('#cover'),hero=$('#hero .write');
 root.classList.add('cover');$('main').inert=true;frame(scrollY);
-$('#open').onclick=()=>{scrollTo(0,0);cover.classList.add('open');$('main').inert=false;
+$('#open').onclick=async()=>{const b=$('#open');if(b.disabled)return;b.disabled=true;const w=setTimeout(()=>{b.textContent='Menyiapkan undangan...'},250);await siap;clearTimeout(w);scrollTo(0,0);cover.classList.add('open');$('main').inert=false;
   setTimeout(()=>hero.classList.add('on'),calm?0:2000);setTimeout(()=>{root.classList.remove('cover');redo()},calm?0:2700)};
 $('#top').onclick=()=>scrollTo({top:0,behavior:calm?'auto':'smooth'});
 }
